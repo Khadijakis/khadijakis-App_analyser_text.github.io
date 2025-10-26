@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyseur de Texte</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Analyse ton texte en temps réel</h1>
+      <p>Écris ou colle une phrase pour connaître le nombre de mots, caractères et phrases.</p>
+    </header>
+
+    <section class="editor">
+      <textarea id="textInput" placeholder="Commence à taper ici..."></textarea>
+
+      <div class="controls">
+        <div class="left">
+          <label><input type="checkbox" id="excludeSpaces"> Exclure les espaces</label>
+          <label><input type="checkbox" id="setLimit"> Limite de 50 mots</label>
+        </div>
+        <div class="right" id="readingTime">Temps lecture : 0 minute(s)</div>
+      </div>
+
+      <div class="cards">
+        <div class="card purple">
+          <div class="value" id="charCount">0</div>
+          <div class="label">Caractères</div>
+        </div>
+        <div class="card orange">
+          <div class="value" id="wordCount">0</div>
+          <div class="label">Mots</div>
+        </div>
+        <div class="card coral">
+          <div class="value" id="sentenceCount">0</div>
+          <div class="label">Phrases</div>
+        </div>
+        <div class="card ghost">
+          <div class="value" id="avgLen">0</div>
+          <div class="label">Moyenne mot</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div id="limitWarning"></div>
+        <div id="extraInfo"></div>
+      </div>
+    </section>
+    <p id="pourcentage">Progression : 0%</p>
+    <canvas id="charChart"></canvas>
+    <p id="extraInfo"></p>
+  </div>
+
+  <script src="min.js"></script>
+</body>
+</html>
